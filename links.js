@@ -7,7 +7,7 @@
 //  - The name must match the character name on the site.
 // =====================================================
 const LINKS = {
-  "Hinata Hyuga": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Hinata Hyuga": { flowframes: "https://mega.nz/folder/4U5XSTYL#2yE3-NZeZR3jw-EpZzEu3w", twixtors: "", manga: "", vocals: "" },
   "Naruto Uzumaki": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Sasuke Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Itachi Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
