@@ -394,13 +394,13 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     else fallback();
   }
   var TYPE_META = [
-    { sub: "Flow Frames", cls: "t-ff", desc: "4K clean flow frames",
+    { sub: "Flow Frames", key: "flowframes", cls: "t-ff", desc: "4K clean flow frames",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>' },
-    { sub: "Twixtors", cls: "t-tw", desc: "Smooth twixtor clips",
+    { sub: "Twixtors", key: "twixtors", cls: "t-tw", desc: "Smooth twixtor clips",
       icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5v13a1 1 0 0 0 1.6.8l8-6.5a1 1 0 0 0 0-1.6l-8-6.5A1 1 0 0 0 3 5.5z"/><path d="M12.5 5.5v13a1 1 0 0 0 1.6.8l8-6.5a1 1 0 0 0 0-1.6l-8-6.5a1 1 0 0 0-1.6.8z"/></svg>' },
-    { sub: "Manga Panels", cls: "t-mg", desc: "Upscaled manga panels",
+    { sub: "Manga Panels", key: "manga", cls: "t-mg", desc: "Upscaled manga panels",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>' },
-    { sub: "Vocals", cls: "t-vo", desc: "Isolated clean vocals",
+    { sub: "Vocals", key: "vocals", cls: "t-vo", desc: "Isolated clean vocals",
       icon: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="2.6" height="8" rx="1.3"/><rect x="7.6" y="4" width="2.6" height="16" rx="1.3"/><rect x="12.2" y="6" width="2.6" height="12" rx="1.3"/><rect x="16.8" y="3" width="2.6" height="18" rx="1.3"/></svg>' }
   ];
   var LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
@@ -423,36 +423,59 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     var seen = {};
     return all.filter(function (k) { if (!k || seen[k]) return false; seen[k] = 1; return true; });
   }
+  function lookupLink(pool, name, m) {
+    var fromFile = "";
+    if (typeof LINKS !== "undefined") {
+      Object.keys(LINKS).forEach(function (k) {
+        if (k.toLowerCase() === name.toLowerCase() && LINKS[k] && LINKS[k][m.key]) fromFile = LINKS[k][m.key];
+      });
+    }
+    if (isRealLink(fromFile)) return fromFile.trim();
+    var clip = pool.filter(function (c) { return c.sub === m.sub; })[0];
+    return clip && isRealLink(clip.link) ? clip.link : "";
+  }
   function buildLinkPanel(pool, name, series, thumb) {
-    var stage = el("div", "char-stage"), list = el("div", "type-list"), ready = 0, total = TYPE_META.length;
-    TYPE_META.forEach(function (m, i) {
-      var clip = pool.filter(function (c) { return c.sub === m.sub; })[0];
-      var url = clip && isRealLink(clip.link) ? clip.link : "";
-      if (url) ready++;
-      var card = el("div", "type-card " + m.cls + (url ? " is-ready" : " is-soon"));
-      card.style.setProperty("--fd", (5.6 + i * 0.9) + "s");
-      var ic = el("div", "type-ic"); ic.innerHTML = m.icon;
-      var txt = el("div", "type-txt"), head = el("div", "type-head");
-      head.appendChild(el("span", "type-name", m.sub));
-      head.appendChild(el("span", "type-chip", url ? "Ready" : "Soon"));
-      txt.appendChild(head);
-      txt.appendChild(el("div", "type-desc", m.desc));
-      var link = el("div", "type-link");
-      if (url) {
-        var field = el("a", "link-field");
-        field.href = url; field.target = "_blank"; field.rel = "noopener noreferrer"; field.title = url;
-        field.innerHTML = LINK_ICON;
-        field.appendChild(el("span", "", shortLink(url)));
-        var cp = el("button", "lk-btn copy", "Copy link");
-        cp.type = "button";
-        cp.addEventListener("click", function () { copyText(url); showToast("Link copied"); });
-        link.appendChild(field); link.appendChild(cp);
-      } else {
-        link.appendChild(el("div", "soon-box", "Soon"));
+    var stage = el("div", "char-stage"), list = el("div", "type-list"), total = TYPE_META.length;
+    var vals = {}, ringFg = null, ringNum = null, built = false;
+    TYPE_META.forEach(function (m) { vals[m.key] = lookupLink(pool, name, m); });
+    function readyCount() { return TYPE_META.filter(function (m) { return isRealLink(vals[m.key]); }).length; }
+    function fillList() {
+      list.textContent = "";
+      TYPE_META.forEach(function (m, i) {
+        var url = isRealLink(vals[m.key]) ? vals[m.key].trim() : "";
+        var card = el("div", "type-card " + m.cls + (url ? " is-ready" : " is-soon") + (built ? " no-enter" : ""));
+        card.style.setProperty("--fd", (5.6 + i * 0.9) + "s");
+        var ic = el("div", "type-ic"); ic.innerHTML = m.icon;
+        var txt = el("div", "type-txt"), head = el("div", "type-head");
+        head.appendChild(el("span", "type-name", m.sub));
+        head.appendChild(el("span", "type-chip", url ? "Ready" : "Soon"));
+        txt.appendChild(head);
+        txt.appendChild(el("div", "type-desc", m.desc));
+        var link = el("div", "type-link");
+        if (url) {
+          var field = el("a", "link-field");
+          field.href = url; field.target = "_blank"; field.rel = "noopener noreferrer"; field.title = url;
+          field.innerHTML = LINK_ICON;
+          field.appendChild(el("span", "", shortLink(url)));
+          var cp = el("button", "lk-btn copy", "Copy link");
+          cp.type = "button";
+          cp.addEventListener("click", function () { copyText(url); showToast("Link copied"); });
+          link.appendChild(field); link.appendChild(cp);
+        } else {
+          link.appendChild(el("div", "soon-box", "Soon"));
+        }
+        card.appendChild(ic); card.appendChild(txt); card.appendChild(link);
+        list.appendChild(card);
+      });
+      built = true;
+      if (ringFg) {
+        var n = readyCount();
+        ringFg.setAttribute("stroke-dasharray", (n / total * 213.6).toFixed(1) + " 213.6");
+        ringNum.textContent = n;
       }
-      card.appendChild(ic); card.appendChild(txt); card.appendChild(link);
-      list.appendChild(card);
-    });
+    }
+    fillList();
+    var ready = readyCount();
 
     // portrait card
     var hero = el("div", "char-hero"), inner = el("div", "char-hero-in");
@@ -463,6 +486,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     var ring = el("div", "char-ring");
     ring.innerHTML = '<svg viewBox="0 0 80 80"><circle class="rg-bg" cx="40" cy="40" r="34"/><circle class="rg-fg" cx="40" cy="40" r="34" stroke-dasharray="' + (ready / total * 213.6).toFixed(1) + ' 213.6"/></svg><span><b>' + ready + '</b>/' + total + '</span>';
     inner.appendChild(ring);
+    ringFg = ring.querySelector(".rg-fg"); ringNum = ring.querySelector("b");
     var cap = el("div", "char-cap");
     cap.appendChild(el("span", "char-tag", series));
     cap.appendChild(el("div", "char-name", name));
@@ -480,7 +504,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     var text = "Clean 4K " + name + " flow frames, smooth twixtor clips, isolated vocals and upscaled manga panels from " + series + ". Organised in one place, caption-free and ready for your next AMV, edit or reel.";
     var p = el("p", "desc-text");
     text.split(" ").forEach(function (w, i) {
-      var sp = el("span", "w", w + " "); sp.style.setProperty("--i", i); p.appendChild(sp);
+      var sp = el("span", "w", w); sp.style.setProperty("--i", i); p.appendChild(sp); p.appendChild(document.createTextNode(" "));
     });
     desc.appendChild(p);
     var tags = charKeywords(name, series), chips = tags.map(function (k) { return '<span class="kw">#' + k + '</span>'; }).join("");
@@ -492,6 +516,28 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     var top = el("div", "char-top");
     top.appendChild(hero); top.appendChild(desc);
     stage.appendChild(top); stage.appendChild(list);
+    if (/[?&]edit(&|=|$)/.test(location.search)) {
+      var ed = el("div", "link-editor");
+      ed.appendChild(el("div", "ed-title", "LINK EDITOR - only you see this (the address has ?edit). Paste links, check the boxes above, then copy the code into links.js."));
+      var eg = el("div", "ed-grid");
+      TYPE_META.forEach(function (m) {
+        var lab = el("label", "ed-row");
+        lab.appendChild(el("span", "", m.sub));
+        var inp = document.createElement("input");
+        inp.type = "url"; inp.placeholder = "Paste your " + m.sub + " link"; inp.value = vals[m.key] || "";
+        inp.addEventListener("input", function () { vals[m.key] = inp.value.trim(); fillList(); });
+        lab.appendChild(inp); eg.appendChild(lab);
+      });
+      ed.appendChild(eg);
+      var cc = el("button", "lk-btn open", "Copy code for links.js");
+      cc.type = "button";
+      cc.addEventListener("click", function () {
+        var code = JSON.stringify(name) + ": { " + TYPE_META.map(function (m) { return m.key + ": " + JSON.stringify(vals[m.key] || ""); }).join(", ") + " },";
+        copyText(code); showToast("Code copied. Paste it into links.js");
+      });
+      ed.appendChild(cc);
+      stage.appendChild(ed);
+    }
     stage.addEventListener("pointermove", function (e) {
       var t = e.target.closest(".type-card, .char-hero");
       if (!t) return;
@@ -844,10 +890,10 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
           updateSpotlight({
             eyebrow: "ANIME • " + state.animeSeries.toUpperCase(),
             title: state.animeChar,
-            subtitle: "Flow Frames, Vocals and Manga for " + state.animeChar + ".",
+            subtitle: "Flow Frames, Twixtors, Manga Panels and Vocals for " + state.animeChar + ".",
             thumbnail: lead.thumbnail || "images/anime.jpg",
             tags: [state.animeSeries],
-            countText: "3 types",
+            countText: "4 types",
             ctaLabel: "Get Files ↓"
           });
           gridSection.hidden = false;

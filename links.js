@@ -1,0 +1,25 @@
+// =====================================================
+//  ADD YOUR LINKS HERE  (this is the only file you need)
+//
+//  - One line per character. Paste your link between the quotes.
+//  - Leave "" empty and the site shows "Soon" automatically.
+//  - Keep the comma at the end of every line.
+//  - The name must match the character name on the site.
+// =====================================================
+const LINKS = {
+  "Hinata Hyuga": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Naruto Uzumaki": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Sasuke Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Itachi Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Kakashi Hatake": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Minato Namikaze": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Hashirama Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Tobirama Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Tsunade Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Madara Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Obito Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Pain (Nagato)": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Jiraiya": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Gaara": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Hiruzen Sarutobi": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+};
