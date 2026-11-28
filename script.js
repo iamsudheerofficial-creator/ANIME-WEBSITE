@@ -62,7 +62,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
 
   var MAIN_SECTIONS = ["Home", "Anime", "Movie", "Others"];
   var COMBO = "Flowframes-Vocals-Manga";
-  var COMBO_SUBS = ["Flow Frames", "Vocals", "Manga Panels"];
+  var COMBO_SUBS = ["Flow Frames", "Twixtors", "Manga Panels", "Vocals"];
   var ANIME_SUBS = [COMBO, "Intro for Edit"];
   function animeSubMatch(c, sub) {
     return c.section === "Anime" && (sub === COMBO ? COMBO_SUBS.indexOf(c.sub) !== -1 : c.sub === sub);
@@ -394,13 +394,16 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     else fallback();
   }
   var TYPE_META = [
-    { sub: "Flow Frames", cls: "t-ff", desc: "Clean 4K flow frames, ready to drop into your edit",
+    { sub: "Flow Frames", cls: "t-ff", desc: "4K clean flow frames",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>' },
-    { sub: "Vocals", cls: "t-vo", desc: "Isolated vocals, clean and clear",
-      icon: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="2.6" height="8" rx="1.3"/><rect x="7.6" y="4" width="2.6" height="16" rx="1.3"/><rect x="12.2" y="6" width="2.6" height="12" rx="1.3"/><rect x="16.8" y="3" width="2.6" height="18" rx="1.3"/></svg>' },
-    { sub: "Manga Panels", cls: "t-mg", desc: "Upscaled manga panels, clean and transparent",
-      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>' }
+    { sub: "Twixtors", cls: "t-tw", desc: "Smooth twixtor clips",
+      icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5v13a1 1 0 0 0 1.6.8l8-6.5a1 1 0 0 0 0-1.6l-8-6.5A1 1 0 0 0 3 5.5z"/><path d="M12.5 5.5v13a1 1 0 0 0 1.6.8l8-6.5a1 1 0 0 0 0-1.6l-8-6.5a1 1 0 0 0-1.6.8z"/></svg>' },
+    { sub: "Manga Panels", cls: "t-mg", desc: "Upscaled manga panels",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>' },
+    { sub: "Vocals", cls: "t-vo", desc: "Isolated clean vocals",
+      icon: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="2.6" height="8" rx="1.3"/><rect x="7.6" y="4" width="2.6" height="16" rx="1.3"/><rect x="12.2" y="6" width="2.6" height="12" rx="1.3"/><rect x="16.8" y="3" width="2.6" height="18" rx="1.3"/></svg>' }
   ];
+  var LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
   function showToast(msg) {
     var t = document.querySelector(".toast");
     if (!t) { t = el("div", "toast"); document.body.appendChild(t); }
@@ -409,54 +412,102 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     clearTimeout(showToast.tm);
     showToast.tm = setTimeout(function () { t.classList.remove("show"); }, 1900);
   }
+  function shortLink(url) {
+    var u = url.replace(/^https?:\/\/(www\.)?/i, "");
+    return u.length > 46 ? u.slice(0, 44) + "…" : u;
+  }
+  function charKeywords(name, series) {
+    var parts = name.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().split(/\s+/), joined = parts.join("");
+    var ser = series.toLowerCase().replace(/[^a-z0-9]/g, "");
+    var all = [joined, parts[0], parts[parts.length - 1], ser, joined + "flowframes", joined + "twixtor", joined + "vocals", "flowframes", "twixtor", "mangapanels", "animevocals", "4kclips", "cleanclips", "animeedit", "amv", "nocc", ser + "edit"];
+    var seen = {};
+    return all.filter(function (k) { if (!k || seen[k]) return false; seen[k] = 1; return true; });
+  }
   function buildLinkPanel(pool, name, series, thumb) {
-    var stage = el("div", "char-stage"), list = el("div", "type-list"), ready = 0;
-    TYPE_META.forEach(function (m) {
+    var stage = el("div", "char-stage"), list = el("div", "type-list"), ready = 0, total = TYPE_META.length;
+    TYPE_META.forEach(function (m, i) {
       var clip = pool.filter(function (c) { return c.sub === m.sub; })[0];
       var url = clip && isRealLink(clip.link) ? clip.link : "";
       if (url) ready++;
       var card = el("div", "type-card " + m.cls + (url ? " is-ready" : " is-soon"));
+      card.style.setProperty("--fd", (5.6 + i * 0.9) + "s");
       var ic = el("div", "type-ic"); ic.innerHTML = m.icon;
       var txt = el("div", "type-txt"), head = el("div", "type-head");
       head.appendChild(el("span", "type-name", m.sub));
       head.appendChild(el("span", "type-chip", url ? "Ready" : "Soon"));
       txt.appendChild(head);
       txt.appendChild(el("div", "type-desc", m.desc));
-      var act = el("div", "type-act");
+      var link = el("div", "type-link");
       if (url) {
-        var open = el("a", "lk-btn open", "Open link →");
-        open.href = url; open.target = "_blank"; open.rel = "noopener noreferrer";
+        var field = el("a", "link-field");
+        field.href = url; field.target = "_blank"; field.rel = "noopener noreferrer"; field.title = url;
+        field.innerHTML = LINK_ICON;
+        field.appendChild(el("span", "", shortLink(url)));
         var cp = el("button", "lk-btn copy", "Copy link");
         cp.type = "button";
         cp.addEventListener("click", function () { copyText(url); showToast("Link copied"); });
-        act.appendChild(open); act.appendChild(cp);
+        link.appendChild(field); link.appendChild(cp);
       } else {
-        act.appendChild(el("div", "soon-box", "Coming soon"));
+        link.appendChild(el("div", "soon-box", "Soon"));
       }
-      card.appendChild(ic); card.appendChild(txt); card.appendChild(act);
+      card.appendChild(ic); card.appendChild(txt); card.appendChild(link);
       list.appendChild(card);
     });
-    var hero = el("div", "char-hero");
+
+    // portrait card
+    var hero = el("div", "char-hero"), inner = el("div", "char-hero-in");
     var img = document.createElement("img");
     img.src = thumb || "images/anime.jpg"; img.alt = name; img.draggable = false;
-    hero.appendChild(img);
+    inner.appendChild(img);
+    inner.appendChild(el("span", "char-shine"));
     var ring = el("div", "char-ring");
-    ring.innerHTML = '<svg viewBox="0 0 80 80"><circle class="rg-bg" cx="40" cy="40" r="34"/><circle class="rg-fg" cx="40" cy="40" r="34" stroke-dasharray="' + (ready / 3 * 213.6).toFixed(1) + ' 213.6"/></svg><span><b>' + ready + '</b>/3</span>';
-    hero.appendChild(ring);
+    ring.innerHTML = '<svg viewBox="0 0 80 80"><circle class="rg-bg" cx="40" cy="40" r="34"/><circle class="rg-fg" cx="40" cy="40" r="34" stroke-dasharray="' + (ready / total * 213.6).toFixed(1) + ' 213.6"/></svg><span><b>' + ready + '</b>/' + total + '</span>';
+    inner.appendChild(ring);
     var cap = el("div", "char-cap");
     cap.appendChild(el("span", "char-tag", series));
     cap.appendChild(el("div", "char-name", name));
-    cap.appendChild(el("div", "char-sub", ready + " of 3 ready"));
-    hero.appendChild(cap);
-    stage.appendChild(hero); stage.appendChild(list);
+    inner.appendChild(cap);
+    hero.appendChild(inner);
+
+    // description + keywords beside the card
+    var desc = el("div", "char-desc");
+    var eb = el("div", "desc-eyebrow");
+    eb.innerHTML = '<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"/></svg>WHAT\'S INSIDE';
+    desc.appendChild(eb);
+    var h = el("h2", "desc-title"); h.appendChild(document.createTextNode("Everything for "));
+    h.appendChild(el("em", "", name)); h.appendChild(document.createTextNode(", ready to edit."));
+    desc.appendChild(h);
+    var text = "Clean 4K " + name + " flow frames, smooth twixtor clips, isolated vocals and upscaled manga panels from " + series + ". Organised in one place, caption-free and ready for your next AMV, edit or reel.";
+    var p = el("p", "desc-text");
+    text.split(" ").forEach(function (w, i) {
+      var sp = el("span", "w", w + " "); sp.style.setProperty("--i", i); p.appendChild(sp);
+    });
+    desc.appendChild(p);
+    var tags = charKeywords(name, series), chips = tags.map(function (k) { return '<span class="kw">#' + k + '</span>'; }).join("");
+    var mq = el("div", "kw-marquee"), track = el("div", "kw-track");
+    track.innerHTML = chips + chips;
+    mq.appendChild(track);
+    desc.appendChild(mq);
+
+    var top = el("div", "char-top");
+    top.appendChild(hero); top.appendChild(desc);
+    stage.appendChild(top); stage.appendChild(list);
     stage.addEventListener("pointermove", function (e) {
       var t = e.target.closest(".type-card, .char-hero");
       if (!t) return;
       var r = t.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       t.style.setProperty("--mx", x + "px"); t.style.setProperty("--my", y + "px");
-      if (t === hero) { hero.style.setProperty("--ry", ((x / r.width - 0.5) * 14).toFixed(2) + "deg"); hero.style.setProperty("--rx", ((y / r.height - 0.5) * -14).toFixed(2) + "deg"); }
+      if (t === hero) {
+        hero.style.setProperty("--ry", ((x / r.width - 0.5) * 16).toFixed(2) + "deg");
+        hero.style.setProperty("--rx", ((y / r.height - 0.5) * -16).toFixed(2) + "deg");
+        hero.style.setProperty("--px", (x / r.width - 0.5).toFixed(3));
+        hero.style.setProperty("--py", (y / r.height - 0.5).toFixed(3));
+      }
     });
-    hero.addEventListener("pointerleave", function () { hero.style.setProperty("--rx", "0deg"); hero.style.setProperty("--ry", "0deg"); });
+    hero.addEventListener("pointerleave", function () {
+      ["--rx", "--ry"].forEach(function (k) { hero.style.setProperty(k, "0deg"); });
+      hero.style.setProperty("--px", 0); hero.style.setProperty("--py", 0);
+    });
     return stage;
   }
 
@@ -583,7 +634,8 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
       item.sub || "",
       item.series || "",
       item.movieTitle || "",
-      item.quality || ""
+      item.quality || "",
+      item.section === "Anime" ? "flow frames flowframes twixtor twixtors vocals manga panels 4k clean amv edit anime" : ""
     ].concat(item.tags || []).join(" ").toLowerCase();
     return hay.indexOf(state.query) !== -1;
   }
@@ -1293,6 +1345,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
       node.classList.add("enter-anim");
     });
   }
+  var baseTitle = document.title, metaDesc = document.querySelector('meta[name="description"]'), baseDesc = metaDesc ? metaDesc.getAttribute("content") : "";
   var renderBase = render;
   render = function () {
     if (!state.animeSeries) state.animeChar = null;
@@ -1301,6 +1354,9 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     document.documentElement.classList.toggle("char-view", state.section === "Anime" && !!state.animeSeries && !!state.animeChar);
     if (state.section === "Anime" && state.animeSeries) { dockTabsWrap.hidden = true; qualityFilters.textContent = ""; }
     if (state.section === "Anime" && !state.animeSeries) animeEmpty.textContent = state.animeSub === COMBO ? "No anime found for this letter." : "Intro for Edit is coming soon.";
+    var onChar = state.section === "Anime" && state.animeSeries && state.animeChar;
+    document.title = onChar ? state.animeChar + " Flow Frames, Twixtors, Vocals & Manga Panels | Ani - Clips" : baseTitle;
+    if (metaDesc) metaDesc.setAttribute("content", onChar ? "Free 4K " + state.animeChar + " flow frames, twixtor clips, clean vocals and manga panels from " + state.animeSeries + " for anime edits and AMVs." : baseDesc);
     placeTools();
     staggerIn();
   };
