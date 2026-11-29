@@ -37,6 +37,7 @@ const CLIPS = [
   { title: "Hinata Hyuga", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Byakugan", "Hyuga", "flow frame"], thumbnail: "images/hinata-hyuga-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE", recent: true },
   { title: "Konohamaru Sarutobi", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Konohamaru", "Honorable Grandson", "flow frame"], link: "PASTE-YOUR-LINK-HERE" },
   { title: "Ebisu", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Ebisu", "Special Jonin", "flow frame"], link: "PASTE-YOUR-LINK-HERE" },
+  { title: "Sakura Haruno", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Sakura", "Haruno", "Team 7", "flow frame"], link: "PASTE-YOUR-LINK-HERE" },
   { title: "Naruto Uzumaki", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Seventh Hokage", "flow frame"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE", recent: true },
   { title: "Sasuke Uchiha", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Uchiha", "flow frame"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Itachi Uchiha", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Akatsuki", "Uchiha"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },

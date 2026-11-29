@@ -12,7 +12,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
 // Only these characters are shown inside each anime (an anime not listed shows all of its characters).
 // To bring a character back, add the exact name to the list.
 var SHOW_CHARACTERS = {
-  "Naruto": ["Naruto Uzumaki", "Hinata Hyuga", "Hiruzen Sarutobi", "Konohamaru Sarutobi", "Ebisu", "Sasuke Uchiha"]
+  "Naruto": ["Naruto Uzumaki", "Hinata Hyuga", "Hiruzen Sarutobi", "Konohamaru Sarutobi", "Ebisu", "Sakura Haruno"]
 };
 (function () {
   for (var i = CLIPS.length - 1; i >= 0; i--) {
