@@ -12,7 +12,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
 // Only these characters are shown inside each anime (an anime not listed shows all of its characters).
 // To bring a character back, add the exact name to the list.
 var SHOW_CHARACTERS = {
-  "Naruto": ["Naruto Uzumaki", "Hinata Hyuga", "Hiruzen Sarutobi", "Konohamaru Sarutobi", "Ebisu"]
+  "Naruto": ["Naruto Uzumaki", "Hinata Hyuga", "Hiruzen Sarutobi", "Konohamaru Sarutobi", "Ebisu", "Sasuke Uchiha"]
 };
 (function () {
   for (var i = CLIPS.length - 1; i >= 0; i--) {
@@ -460,9 +460,8 @@ var SHOW_CHARACTERS = {
         var ic = el("div", "type-ic"); ic.innerHTML = m.icon;
         var txt = el("div", "type-txt"), head = el("div", "type-head");
         head.appendChild(el("span", "type-name", m.sub));
-        head.appendChild(el("span", "type-chip", url ? "Ready" : "Soon"));
+        if (url) head.appendChild(el("span", "type-chip", "Ready"));
         txt.appendChild(head);
-        txt.appendChild(el("div", "type-desc", m.desc));
         var link = el("div", "type-link");
         if (url) {
           var field = el("a", "link-field");
@@ -1438,6 +1437,7 @@ var SHOW_CHARACTERS = {
     document.documentElement.classList.toggle("char-view", state.section === "Anime" && !!state.animeSeries && !!state.animeChar);
     if (state.section === "Anime" && state.animeSeries) { dockTabsWrap.hidden = true; qualityFilters.textContent = ""; }
     if (state.section === "Anime" && !state.animeSeries) animeEmpty.textContent = state.animeSub === COMBO ? "No anime found for this letter." : "Intro for Edit is coming soon.";
+    syncTopNav();
     var onChar = state.section === "Anime" && state.animeSeries && state.animeChar;
     document.title = onChar ? state.animeChar + " Flow Frames, Twixtors, Vocals & Manga Panels | Ani - Clips" : baseTitle;
     if (metaDesc) metaDesc.setAttribute("content", onChar ? "Free 4K " + state.animeChar + " flow frames, twixtor clips, clean vocals and manga panels from " + state.animeSeries + " for anime edits and AMVs." : baseDesc);
