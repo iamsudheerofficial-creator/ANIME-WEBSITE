@@ -1130,3 +1130,16 @@ html:not(.home-view) .grid.char-detail { display: block; }
 .ed-row input { padding: 10px 12px; border-radius: 12px; font: inherit; font-size: 0.85rem; color: #fff; background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.24); outline: none; }
 .ed-row input:focus { border-color: #ffd45e; box-shadow: 0 0 14px rgba(255, 212, 94, 0.3); }
 @media (max-width: 900px) { .ed-grid { grid-template-columns: 1fr; } }
+
+/* Round portrait with a wobbling water ring */
+.char-hero { width: clamp(98px, 6.8vw, 130px); aspect-ratio: 1; padding: 0; background: none; border-radius: 50%; box-shadow: none; animation: enterUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, heroFloat 6s ease-in-out infinite alternate; }
+.char-hero::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; z-index: 0; background: conic-gradient(from var(--ang), #ffc42e, #ff6fa8, #38bdf8, #a78bfa, #ffc42e); filter: blur(15px); opacity: 0.55; animation: angSpin 18s linear infinite; pointer-events: none; }
+.char-edge { position: absolute; inset: -7px; border-radius: 50%; z-index: 0; background: conic-gradient(from var(--ang), #ffc42e, #ff6fa8, #38bdf8, #a78bfa, #ffc42e); filter: url(#waterWarp); animation: angSpin 18s linear infinite; }
+.char-hero-in { position: absolute; inset: 0; width: auto; height: auto; border-radius: 50%; z-index: 1; }
+.char-hero-in::after { content: none; }
+.char-hero-in img { object-position: center 35%; }
+.char-ring { top: auto; right: -4px; bottom: -3px; width: 32px; height: 32px; z-index: 3; }
+.char-ring span { font-size: 0.5rem; } .char-ring b { font-size: 0.7rem; }
+.or-sep { flex: none; padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); }
+html.char-view #gridSection .sec-head { padding-bottom: 0; margin-bottom: 4px; }
+@media (prefers-reduced-motion: reduce) { .char-edge, .char-hero::before { animation: none !important; } }
