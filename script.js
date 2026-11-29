@@ -9,6 +9,18 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
   }
 })();
 
+// Only these characters are shown inside each anime (an anime not listed shows all of its characters).
+// To bring a character back, add the exact name to the list.
+var SHOW_CHARACTERS = {
+  "Naruto": ["Naruto Uzumaki", "Hinata Hyuga", "Hiruzen Sarutobi", "Konohamaru Sarutobi", "Ebisu"]
+};
+(function () {
+  for (var i = CLIPS.length - 1; i >= 0; i--) {
+    var list = SHOW_CHARACTERS[CLIPS[i].series];
+    if (CLIPS[i].section === "Anime" && list && list.indexOf(CLIPS[i].title) === -1) CLIPS.splice(i, 1);
+  }
+})();
+
 (function () {
   "use strict";
 
@@ -377,8 +389,8 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     pool.forEach(function (c) {
       if (c.series !== series) return;
       var o = map[c.title];
-      if (!o) { o = map[c.title] = { title: c.title, section: "Anime", series: series, quality: c.quality, thumbnail: c.thumbnail || "", tags: c.tags || [], link: "" }; list.push(o); }
-      if (!o.thumbnail && c.thumbnail) o.thumbnail = c.thumbnail;
+      if (!o) { o = map[c.title] = { title: c.title, section: "Anime", series: series, quality: c.quality, thumbnail: c.thumbnail || ("images/" + bgSlug(c.title) + "-thumbnail.jpg"), tags: c.tags || [], link: "" }; list.push(o); }
+      if (c.thumbnail) o.thumbnail = c.thumbnail;
     });
     return list;
   }
@@ -480,13 +492,13 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     // portrait card
     var hero = el("div", "char-hero"), inner = el("div", "char-hero-in");
     var img = document.createElement("img");
+    img.onerror = function () { img.onerror = null; img.src = "images/anime.jpg"; };
     img.src = thumb || "images/anime.jpg"; img.alt = name; img.draggable = false;
     inner.appendChild(img);
     inner.appendChild(el("span", "char-shine"));
     var ring = el("div", "char-ring");
     ring.innerHTML = '<svg viewBox="0 0 80 80"><circle class="rg-bg" cx="40" cy="40" r="34"/><circle class="rg-fg" cx="40" cy="40" r="34" stroke-dasharray="' + (ready / total * 213.6).toFixed(1) + ' 213.6"/></svg><span><b>' + ready + '</b>/' + total + '</span>';
     ringFg = ring.querySelector(".rg-fg"); ringNum = ring.querySelector("b");
-    hero.appendChild(el("div", "char-edge"));
     hero.appendChild(inner);
     hero.appendChild(ring);
 
@@ -888,7 +900,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
             eyebrow: "ANIME • " + state.animeSeries.toUpperCase(),
             title: state.animeChar,
             subtitle: "Flow Frames · Twixtor · Vocals · Manga Panels",
-            thumbnail: lead.thumbnail || "images/anime.jpg",
+            thumbnail: lead.thumbnail || ("images/" + bgSlug(state.animeChar) + "-thumbnail.jpg"),
             tags: [state.animeSeries],
             countText: "4 types",
             ctaLabel: "Get Files ↓"
@@ -897,7 +909,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
           gridTitle.textContent = "";
           countEl.style.display = "none";
           grid.classList.add("char-detail");
-          grid.appendChild(buildLinkPanel(pool, state.animeChar, state.animeSeries, lead.thumbnail));
+          grid.appendChild(buildLinkPanel(pool, state.animeChar, state.animeSeries, lead.thumbnail || ("images/" + bgSlug(state.animeChar) + "-thumbnail.jpg")));
           emptyEl.hidden = true;
           return;
         }
@@ -1388,6 +1400,7 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
       node.classList.add("enter-anim");
     });
   }
+  var navFromHistory = false, firstRender = true;
   var SECTION_KEYS = { anime: "Anime", movie: "Movie", others: "Others" };
   function hashFromState() {
     if (state.section === "Home") return "";
@@ -1431,11 +1444,17 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
     placeTools();
     staggerIn();
     var hh = hashFromState();
-    if ((location.hash || "") !== hh) history.replaceState(null, "", location.pathname + location.search + hh);
+    if ((location.hash || "") !== hh) {
+      var url = location.pathname + location.search + hh;
+      if (navFromHistory || firstRender) history.replaceState(null, "", url); else history.pushState(null, "", url);
+    }
+    firstRender = false; navFromHistory = false;
   };
-  window.addEventListener("hashchange", function () {
-    if ((location.hash || "") !== hashFromState()) { applyHash(); fadeMain(function () { render(); }); }
-  });
+  function onHistoryNav() {
+    if ((location.hash || "") !== hashFromState()) { applyHash(); navFromHistory = true; fadeMain(function () { render(); }); }
+  }
+  window.addEventListener("popstate", onHistoryNav);
+  window.addEventListener("hashchange", onHistoryNav);
 
   applyHash();
   render();

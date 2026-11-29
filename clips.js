@@ -33,8 +33,10 @@ const ANIME_META = [
 // ============================================================
 const CLIPS = [
   // ---- ANIME -> FLOW FRAMES -> NARUTO (All Naruto Characters) ----
-  { title: "Hiruzen Sarutobi", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Lord 3rd", "Third Hokage", "flow frame"], thumbnail: "images/hiruzen-sarutobi.jpg", link: "PASTE-YOUR-LINK-HERE", popular: true, recent: true },
-  { title: "Hinata Hyuga", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Byakugan", "Hyuga", "flow frame"], thumbnail: "images/hinata-hyuga.jpg", link: "PASTE-YOUR-LINK-HERE", recent: true },
+  { title: "Hiruzen Sarutobi", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Lord 3rd", "Third Hokage", "flow frame"], thumbnail: "images/hiruzen-sarutobi-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE", popular: true, recent: true },
+  { title: "Hinata Hyuga", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Byakugan", "Hyuga", "flow frame"], thumbnail: "images/hinata-hyuga-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE", recent: true },
+  { title: "Konohamaru Sarutobi", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Konohamaru", "Honorable Grandson", "flow frame"], link: "PASTE-YOUR-LINK-HERE" },
+  { title: "Ebisu", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Ebisu", "Special Jonin", "flow frame"], link: "PASTE-YOUR-LINK-HERE" },
   { title: "Naruto Uzumaki", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Seventh Hokage", "flow frame"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE", recent: true },
   { title: "Sasuke Uchiha", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Uchiha", "flow frame"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Itachi Uchiha", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Akatsuki", "Uchiha"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
@@ -65,7 +67,7 @@ const CLIPS = [
   { title: "Izuku Midoriya", section: "Anime", sub: "Flow Frames", series: "My Hero Academia", quality: "4K", tags: ["Deku", "flow frame"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
 
   // ---- ANIME -> VOCALS (Same Structure: Animes -> Characters Inside Each Anime) ----
-  { title: "Hiruzen Sarutobi", section: "Anime", sub: "Vocals", series: "Naruto", quality: "WAV", tags: ["Lord 3rd", "Clean Vocals", "No BGM"], thumbnail: "images/hiruzen-sarutobi.jpg", link: "PASTE-YOUR-LINK-HERE", recent: true },
+  { title: "Hiruzen Sarutobi", section: "Anime", sub: "Vocals", series: "Naruto", quality: "WAV", tags: ["Lord 3rd", "Clean Vocals", "No BGM"], thumbnail: "images/hiruzen-sarutobi-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE", recent: true },
   { title: "Madara Uchiha", section: "Anime", sub: "Vocals", series: "Naruto", quality: "WAV", tags: ["Wake Up to Reality", "Dub & Sub"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE", recent: true },
   { title: "Pain (Nagato)", section: "Anime", sub: "Vocals", series: "Naruto", quality: "FLAC", tags: ["Shinra Tensei", "Isolated"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Itachi Uchiha", section: "Anime", sub: "Vocals", series: "Naruto", quality: "WAV", tags: ["Monologue", "Clean"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },

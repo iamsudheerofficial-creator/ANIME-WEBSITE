@@ -1143,3 +1143,19 @@ html:not(.home-view) .grid.char-detail { display: block; }
 .or-sep { flex: none; padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); }
 html.char-view #gridSection .sec-head { padding-bottom: 0; margin-bottom: 4px; }
 @media (prefers-reduced-motion: reduce) { .char-edge, .char-hero::before { animation: none !important; } }
+
+/* 4:3 thumbnails, no 4K badge, smoother bottom feather */
+html:not(.home-view) .card .thumb, html:not(.home-view) .collection-card .col-thumb, html:not(.home-view) .poster-frame { aspect-ratio: 4 / 3; }
+html:not(.home-view) .grid.in-series { grid-template-columns: repeat(auto-fill, minmax(230px, 280px)); }
+html:not(.home-view) .card .badge { display: none; }
+html:not(.home-view) .card .body, html:not(.home-view) .collection-card .col-body, html:not(.home-view) .poster-caption { padding-top: 60px; background: linear-gradient(to bottom, rgba(8, 10, 14, 0) 0%, rgba(8, 10, 14, 0.05) 12%, rgba(8, 10, 14, 0.14) 26%, rgba(8, 10, 14, 0.3) 42%, rgba(8, 10, 14, 0.52) 60%, rgba(8, 10, 14, 0.74) 78%, rgba(8, 10, 14, 0.9) 100%); }
+html:not(.home-view) .grid.in-series .card .body { padding-top: 46px; }
+
+/* Round portrait: no colour ring, just a smooth water wobble on the picture */
+.char-edge, .char-hero::before { display: none !important; content: none; }
+.char-hero-in { border: 2px solid rgba(255, 255, 255, 0.4); box-shadow: 0 0 26px rgba(255, 255, 255, 0.14); filter: url(#waterWarp); }
+
+/* Page backgrounds drift slowly, like Home */
+.bg-page { animation: pageDrift 26s ease-in-out infinite alternate; }
+@keyframes pageDrift { 0% { transform: scale(1.06) translate(0, 0); } 50% { transform: scale(1.11) translate(-2%, -1.4%); } 100% { transform: scale(1.07) translate(2%, 1.4%); } }
+@media (prefers-reduced-motion: reduce) { .bg-page { animation: none; } }
