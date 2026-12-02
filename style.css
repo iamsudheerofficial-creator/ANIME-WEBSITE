@@ -1166,3 +1166,9 @@ html.char-view .spot-sub-row { display: none; }
 /* Thumbnails: no white edge lines */
 html:not(.home-view) .card, html:not(.home-view) .collection-card, html:not(.home-view) .poster-frame { border: 0; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34); }
 html:not(.home-view) .card:hover, html:not(.home-view) .collection-card:hover { border: 0; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42), 0 0 32px rgba(255, 224, 160, 0.32); }
+
+/* Character list: 7 boxes per row */
+html:not(.home-view) .grid.in-series { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 1100px) { html:not(.home-view) .grid.in-series { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 800px) { html:not(.home-view) .grid.in-series { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { html:not(.home-view) .grid.in-series { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
