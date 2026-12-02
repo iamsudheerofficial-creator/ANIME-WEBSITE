@@ -18,7 +18,7 @@ const LINKS = {
   "Tsunade Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Madara Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Obito Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
-  "Pain (Nagato)": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Pain (Nagato)": { flowframes: "https://mega.nz/folder/VVhzEQTB#aP1pkZ9MoKEIZg7XcEqxtw", twixtors: "", manga: "", vocals: "" },
   "Jiraiya": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Gaara": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Hiruzen Sarutobi": { flowframes: "", twixtors: "", manga: "", vocals: "" },
