@@ -509,7 +509,7 @@ var SHOW_CHARACTERS = {
     var h = el("h2", "desc-title"); h.appendChild(document.createTextNode("Everything for "));
     h.appendChild(el("em", "", name)); h.appendChild(document.createTextNode(", ready to edit."));
     desc.appendChild(h);
-    var text = "Clean 4K " + name + " flow frames, smooth twixtor clips, isolated vocals and upscaled manga panels from " + series + ". Organised in one place, caption-free and ready for your next AMV, edit or reel.";
+    var text = "Anime: (" + name.toUpperCase() + " - Flow Frames, Twixtors, Vocals, Manga Panels) ready for your next AMV, edit or reel.";
     var p = el("p", "desc-text");
     text.split(" ").forEach(function (w, i) {
       var sp = el("span", "w", w); sp.style.setProperty("--i", i); p.appendChild(sp); p.appendChild(document.createTextNode(" "));
@@ -898,7 +898,7 @@ var SHOW_CHARACTERS = {
           updateSpotlight({
             eyebrow: "ANIME • " + state.animeSeries.toUpperCase(),
             title: state.animeChar,
-            subtitle: "Flow Frames · Twixtor · Vocals · Manga Panels",
+            subtitle: "",
             thumbnail: lead.thumbnail || ("images/" + bgSlug(state.animeChar) + "-thumbnail.jpg"),
             tags: [state.animeSeries],
             countText: "4 types",

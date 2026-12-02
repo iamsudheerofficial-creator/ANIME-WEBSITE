@@ -1159,3 +1159,10 @@ html:not(.home-view) .grid.in-series .card .body { padding-top: 46px; }
 .bg-page { animation: pageDrift 26s ease-in-out infinite alternate; }
 @keyframes pageDrift { 0% { transform: scale(1.06) translate(0, 0); } 50% { transform: scale(1.11) translate(-2%, -1.4%); } 100% { transform: scale(1.07) translate(2%, 1.4%); } }
 @media (prefers-reduced-motion: reduce) { .bg-page { animation: none; } }
+
+/* Character page: no subtitle row / green tick */
+html.char-view .spot-sub-row { display: none; }
+
+/* Thumbnails: no white edge lines */
+html:not(.home-view) .card, html:not(.home-view) .collection-card, html:not(.home-view) .poster-frame { border: 0; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34); }
+html:not(.home-view) .card:hover, html:not(.home-view) .collection-card:hover { border: 0; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42), 0 0 32px rgba(255, 224, 160, 0.32); }
