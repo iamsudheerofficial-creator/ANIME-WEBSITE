@@ -12,7 +12,9 @@ var SHOW_ANIME = ["Naruto", "One Piece"];
 // Only these characters are shown inside each anime (an anime not listed shows all of its characters).
 // To bring a character back, add the exact name to the list.
 var SHOW_CHARACTERS = {
-  "Naruto": ["Naruto Uzumaki", "Hinata Hyuga", "Hiruzen Sarutobi", "Konohamaru Sarutobi", "Ebisu", "Sakura Haruno"]
+  "Naruto": ["Naruto Uzumaki", "Hinata Hyuga", "Hiruzen Sarutobi", "Konohamaru Sarutobi", "Ebisu", "Sakura Haruno",
+    "Sai", "Sasuke Uchiha", "Pain (Nagato)", "Shikamaru Nara", "Tsunade Senju", "Jiraiya", "Kakashi Hatake", "Rock Lee",
+    "Might Guy", "Orochimaru", "Minato Namikaze", "Obito Uchiha", "Madara Uchiha", "Konan", "Zetsu"]
 };
 (function () {
   for (var i = CLIPS.length - 1; i >= 0; i--) {
@@ -509,7 +511,7 @@ var SHOW_CHARACTERS = {
     var h = el("h2", "desc-title"); h.appendChild(document.createTextNode("Everything for "));
     h.appendChild(el("em", "", name)); h.appendChild(document.createTextNode(", ready to edit."));
     desc.appendChild(h);
-    var text = "Anime: (" + name.toUpperCase() + " - Flow Frames, Twixtors, Vocals, Manga Panels) ready for your next AMV, edit or reel.";
+    var text = name.toUpperCase() + " - anime ( Flow Frames, Twixtors, Vocals, Manga Panels ) ready for your next AMV, edit or reel.";
     var p = el("p", "desc-text");
     text.split(" ").forEach(function (w, i) {
       var sp = el("span", "w", w); sp.style.setProperty("--i", i); p.appendChild(sp); p.appendChild(document.createTextNode(" "));
@@ -522,7 +524,7 @@ var SHOW_CHARACTERS = {
     desc.appendChild(mq);
 
     var top = el("div", "char-top");
-    top.appendChild(hero); top.appendChild(desc);
+    top.appendChild(desc);
     stage.appendChild(top); stage.appendChild(list);
     if (/[?&]edit(&|=|$)/.test(location.search)) {
       var ed = el("div", "link-editor");
