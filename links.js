@@ -11,7 +11,7 @@ const LINKS = {
   "Naruto Uzumaki": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Sasuke Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Itachi Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
-  "Kakashi Hatake": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Kakashi Hatake": { flowframes: "https://mega.nz/folder/VFoBVSLZ#GrNQSYv5FxReUoiRQ8m5Bw", twixtors: "", manga: "", vocals: "" },
   "Minato Namikaze": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Hashirama Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Tobirama Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
