@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    /* phone-desktop-layout: on phones, lay the page out like the desktop site and scale it to fit.
+       To go back to the normal mobile layout, delete this whole <script> block. */
+    (function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      var w = Math.min(screen.width, screen.height);
+      if (m && w < 700) m.setAttribute("content", "width=1000");
+    })();
+  </script>
   <title>Anime Flow Frames — Ani - Clips | Free 4K Flow Frames, Vocals &amp; Movie Cuts</title>
   <meta name="description" content="Select the anime: Naruto · Jujutsu Kaisen · Demon Slayer · Chainsaw Man · One Piece · Attack on Titan · Bleach · Blue Lock · My Hero Academia — Free 4K anime flow frames, clean vocals, manga panels &amp; movie cuts." />
   <meta name="keywords" content="anime flow frames, anime flowframes, flow frames, ani clips, anime twixtor, clean anime clips, anime vocals, manga panels, 4k anime clips" />
