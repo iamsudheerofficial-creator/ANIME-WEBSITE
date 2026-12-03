@@ -1327,7 +1327,7 @@ var SHOW_CHARACTERS = {
   // ---------- Per-page backgrounds (smooth crossfade). Files: images/<name>-background.jpg ----------
   var bgLayers = [$("bgA"), $("bgB")], bgActive = -1, bgUrl = null, bgToken = 0;
   function bgSlug(v) { return String(v).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
-  function setPageBg(urls) {
+  function setPageBg(urls, charFirst) {
     var key = urls.join("|");
     if (key === bgUrl) return;
     bgUrl = key;
@@ -1341,6 +1341,7 @@ var SHOW_CHARACTERS = {
         if (token !== bgToken) return;
         var next = bgActive === 0 ? 1 : 0;
         bgLayers[next].style.backgroundImage = "url(" + urls[i] + ")";
+        bgLayers[next].setAttribute("data-pos", charFirst && i === 0 ? "right" : "");
         bgLayers[next].classList.add("on");
         if (bgActive > -1) bgLayers[bgActive].classList.remove("on");
         bgActive = next;
@@ -1357,7 +1358,7 @@ var SHOW_CHARACTERS = {
       urls.push("images/" + (state.animeSeries ? bgSlug(state.animeSeries) : "anime") + "-background.jpg");
     } else if (state.section === "Movie") urls.push("images/movie-background.jpg");
     else if (state.section === "Others") urls.push("images/others-background.jpg");
-    setPageBg(urls);
+    setPageBg(urls, !!(state.section === "Anime" && state.animeSeries && state.animeChar));
   }
 
   // ---------- Header tools: Sort + Search + A-Z live in the top-right of the page header ----------
