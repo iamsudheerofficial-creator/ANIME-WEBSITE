@@ -49,7 +49,7 @@ const CLIPS = [
   { title: "Minato Namikaze", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Fourth Hokage", "Yellow Flash"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Hashirama Senju", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["First Hokage", "Senju"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Tobirama Senju", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Second Hokage", "Senju"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
-  { title: "Tsunade Senju", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Fifth Hokage", "Sannin"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
+  { title: "Tsunade Senju", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Fifth Hokage", "Sannin"], thumbnail: "images/tsunade-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Madara Uchiha", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Uchiha", "flow frame"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Obito Uchiha", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Uchiha", "Akatsuki"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Pain (Nagato)", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Akatsuki", "Rinnegan"], thumbnail: "images/pain-nagato-background.jpg", link: "PASTE-YOUR-LINK-HERE" },
