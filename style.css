@@ -1175,4 +1175,4 @@ html:not(.home-view) .grid.in-series { grid-template-columns: repeat(7, minmax(0
 
 /* Phones: choose which part of each background picture is visible (the screen is tall and narrow) */
 html.is-phone .bg-image:not(.bg-page) { background-position-x: 10%; }   /* Home, Anime list, Movie, Others: show the character on the left */
-html.is-phone .bg-page[data-pos="right"] { background-position: right center; }   /* character pages: show the right side */
+html.is-phone .bg-page[data-pos="char"] { background-position: var(--mpos, 100%) center; }   /* character pages: show the right side */
