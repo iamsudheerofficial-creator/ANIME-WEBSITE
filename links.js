@@ -29,7 +29,7 @@ const LINKS = {
   "Orochimaru": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Konan": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Zetsu": { flowframes: "", twixtors: "", manga: "", vocals: "" },
-  "Shikamaru Nara": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Shikamaru Nara": { flowframes: "https://mega.nz/folder/8FZzQCbR#vfRBGP8VuYNHPnK4m_tC-g", twixtors: "", manga: "", vocals: "" },
   "Rock Lee": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Might Guy": { flowframes: "", twixtors: "", manga: "", vocals: "" },
 };
