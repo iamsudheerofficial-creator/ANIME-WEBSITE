@@ -52,7 +52,7 @@ const CLIPS = [
   { title: "Tsunade Senju", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Fifth Hokage", "Sannin"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Madara Uchiha", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Uchiha", "flow frame"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Obito Uchiha", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Uchiha", "Akatsuki"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
-  { title: "Pain (Nagato)", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Akatsuki", "Rinnegan"], thumbnail: "kakashi-hatake-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE" },
+  { title: "Pain (Nagato)", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Akatsuki", "Rinnegan"], thumbnail: "images/kakashi-hatake-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Jiraiya", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Toad Sage", "Sannin"], thumbnail: "images/jiraiya-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE", recent: true  },
   { title: "Gaara", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Kazekage", "Sand"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Rock Lee", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Taijutsu", "Eight Gates"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
