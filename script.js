@@ -1327,7 +1327,7 @@ var SHOW_CHARACTERS = {
   // ---------- Per-page backgrounds (smooth crossfade). Files: images/<name>-background.jpg ----------
   var bgLayers = [$("bgA"), $("bgB")], bgActive = -1, bgUrl = null, bgToken = 0;
   function bgSlug(v) { return String(v).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
-  function setPageBg(urls, charFirst, mpos) {
+  function setPageBg(urls, charFirst, mpos, mzoom) {
     var key = urls.join("|");
     if (key === bgUrl) return;
     bgUrl = key;
@@ -1344,6 +1344,7 @@ var SHOW_CHARACTERS = {
         var isChar = charFirst && i === 0;
         bgLayers[next].setAttribute("data-pos", isChar ? "char" : "");
         bgLayers[next].style.setProperty("--mpos", (isChar ? mpos : 100) + "%");
+        bgLayers[next].style.setProperty("--mzoom", isChar ? mzoom : 1);
         bgLayers[next].classList.add("on");
         if (bgActive > -1) bgLayers[bgActive].classList.remove("on");
         bgActive = next;
@@ -1360,13 +1361,18 @@ var SHOW_CHARACTERS = {
       urls.push("images/" + (state.animeSeries ? bgSlug(state.animeSeries) : "anime") + "-background.jpg");
     } else if (state.section === "Movie") urls.push("images/movie-background.jpg");
     else if (state.section === "Others") urls.push("images/others-background.jpg");
-    var mpos = 100;
+    var mpos = 100, mzoom = 1;
     if (state.section === "Anime" && state.animeSeries && state.animeChar) {
       CLIPS.forEach(function (c) {
         if (c.section === "Anime" && c.series === state.animeSeries && c.title === state.animeChar && typeof c.mobilePos === "number") mpos = Math.max(0, Math.min(100, c.mobilePos));
       });
     }
-    setPageBg(urls, !!(state.section === "Anime" && state.animeSeries && state.animeChar), mpos);
+    if (state.section === "Anime" && state.animeSeries && state.animeChar) {
+      CLIPS.forEach(function (c) {
+        if (c.section === "Anime" && c.series === state.animeSeries && c.title === state.animeChar && typeof c.mobileZoom === "number") mzoom = Math.max(1, Math.min(3, c.mobileZoom));
+      });
+    }
+    setPageBg(urls, !!(state.section === "Anime" && state.animeSeries && state.animeChar), mpos, mzoom);
   }
 
   // ---------- Header tools: Sort + Search + A-Z live in the top-right of the page header ----------
