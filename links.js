@@ -23,7 +23,7 @@ const LINKS = {
   "Gaara": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Hiruzen Sarutobi": { flowframes: "", twixtors: "", manga: "", vocals: "" },
     "Konohamaru Sarutobi": { flowframes: "", twixtors: "", manga: "", vocals: "" },
-  "Ebisu": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Ebisu": { flowframes: "https://mega.nz/folder/UFw0kDQS#axPBBXiLhwJdiTbl5I7oDw", twixtors: "", manga: "", vocals: "" },
   "Sakura Haruno": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Sai": { flowframes: "https://mega.nz/folder/pQwSRZxD#zoKCxttU6aziZJPyyJI4YQ", twixtors: "", manga: "", vocals: "" },
   "Orochimaru": { flowframes: "", twixtors: "", manga: "", vocals: "" },
