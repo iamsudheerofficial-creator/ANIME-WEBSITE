@@ -24,7 +24,7 @@ const LINKS = {
   "Hiruzen Sarutobi": { flowframes: "", twixtors: "", manga: "", vocals: "" },
     "Konohamaru Sarutobi": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Ebisu": { flowframes: "https://mega.nz/folder/UFw0kDQS#axPBBXiLhwJdiTbl5I7oDw", twixtors: "", manga: "", vocals: "" },
-  "Sakura Haruno": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Sakura Haruno": { flowframes: "https://mega.nz/folder/hIxVjRxb#76TVRNwZ_eBDI0iN2UyoOg", twixtors: "", manga: "", vocals: "" },
   "Sai": { flowframes: "https://mega.nz/folder/QYZiyAjA#-eOTVESJGaCRFmb_BFVGaw", twixtors: "", manga: "", vocals: "" },
   "Orochimaru": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Konan": { flowframes: "", twixtors: "", manga: "", vocals: "" },
