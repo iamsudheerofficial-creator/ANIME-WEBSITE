@@ -57,7 +57,7 @@ const CLIPS = [
   { title: "Gaara", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Kazekage", "Sand"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Rock Lee", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Taijutsu", "Eight Gates"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
   { title: "Might Guy", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Eight Gates", "Taijutsu"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
-  { title: "Shikamaru Nara", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Shadow", "Nara"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE" },
+  { title: "Shikamaru Nara", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Shadow", "Nara"], thumbnail: "images/shikamaru-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE" },
 
   // ---- ANIME -> FLOW FRAMES -> OTHER POPULAR ANIMES ----
   { title: "Satoru Gojo", section: "Anime", sub: "Flow Frames", series: "Jujutsu Kaisen", quality: "4K", tags: ["Limitless", "flow frame"], thumbnail: "", link: "PASTE-YOUR-LINK-HERE", recent: true },
