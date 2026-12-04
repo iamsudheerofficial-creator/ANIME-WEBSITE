@@ -15,7 +15,7 @@ const LINKS = {
   "Minato Namikaze": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Hashirama Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Tobirama Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
-  "Tsunade Senju": { flowframes: "", twixtors: "", manga: "", vocals: "" },
+  "Tsunade Senju": { flowframes: "https://mega.nz/folder/sVhFxQ4L#sOfJMqeJANYeW5I9nUhWYA", twixtors: "", manga: "", vocals: "" },
   "Madara Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Obito Uchiha": { flowframes: "", twixtors: "", manga: "", vocals: "" },
   "Pain (Nagato)": { flowframes: "https://mega.nz/folder/VVhzEQTB#aP1pkZ9MoKEIZg7XcEqxtw", twixtors: "", manga: "", vocals: "" },
