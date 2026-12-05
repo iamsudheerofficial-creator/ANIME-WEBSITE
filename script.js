@@ -1,5 +1,5 @@
 // Background wave (like water / a flag in the wind). 0 = off. Bigger number = bigger waves (try 10 to 40).
-var WAVE_STRENGTH = 25;
+var WAVE_STRENGTH = 15;
 
 // Only these anime are shown. Add a name here later to bring another one back.
 var SHOW_ANIME = ["Naruto", "One Piece"];
