@@ -1,3 +1,6 @@
+// Background wave (like water / a flag in the wind). 0 = off. Bigger number = bigger waves (try 10 to 40).
+var WAVE_STRENGTH = 20;
+
 // Only these anime are shown. Add a name here later to bring another one back.
 var SHOW_ANIME = ["Naruto", "One Piece"];
 (function () {
@@ -1472,6 +1475,27 @@ var SHOW_CHARACTERS = {
   }
   window.addEventListener("popstate", onHistoryNav);
   window.addEventListener("hashchange", onHistoryNav);
+
+  // ---------- Background wave: on/off + safety switch for slow devices ----------
+  (function waveInit() {
+    var root = document.documentElement;
+    if (typeof WAVE_STRENGTH === "undefined" || WAVE_STRENGTH <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("no-wave");
+      return;
+    }
+    var map = document.getElementById("bgWaveMap");
+    if (map) map.setAttribute("scale", WAVE_STRENGTH);
+    // If the device is struggling (under ~22 frames per second), switch the wave off automatically.
+    setTimeout(function () {
+      var n = 0, sum = 0, last = 0;
+      requestAnimationFrame(function tick(t) {
+        if (last && t - last < 500) { sum += t - last; n++; }
+        last = t;
+        if (n < 60) requestAnimationFrame(tick);
+        else if (sum / n > 45) root.classList.add("no-wave");
+      });
+    }, 2500);
+  })();
 
   applyHash();
   render();
