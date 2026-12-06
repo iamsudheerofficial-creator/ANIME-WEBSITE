@@ -1179,3 +1179,23 @@ html.is-phone .bg-page[data-pos="char"] { background-position: var(--mpos, 100%)
 
 /* Background wave: the whole background gently ripples like water / a flag */
 html:not(.no-wave) .bg { inset: -24px; filter: url(#bgWave); }
+
+/* ============================================================
+   NARROW SCREENS / PHONES (page is laid out 667px wide on phones = everything 1.5x bigger)
+   ============================================================ */
+@media (max-width: 900px) {
+  /* Anime header: picture + title on top, tabs under the subtitle, tools full width underneath */
+  html:not(.home-view) .spotlight-card { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "art info" "tools tools"; gap: 14px 16px; }
+  html:not(.home-view) .spot-art { grid-area: art; width: 84px; max-width: 84px; }
+  html:not(.home-view) .spot-info { grid-area: info; }
+  html:not(.home-view) .spot-tools.has { grid-area: tools; width: 100%; margin-top: 0; }
+  .dock-tabs-wrap { order: 0; flex: 0 0 auto; }
+  html.char-view .spotlight-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info"; }
+  /* letters wrap onto two rows instead of being cut off */
+  .spot-tools .alpha-bar { flex-wrap: wrap; overflow: visible; justify-content: center; border-radius: 22px; padding: 8px 10px; }
+  /* character page: the description and keyword strip must never be wider than the screen */
+  .char-stage, .char-top, .char-desc { min-width: 0; max-width: 100%; }
+  .char-top .char-desc { width: 100%; }
+}
+/* phones: 4 character boxes per row */
+html.is-phone:not(.home-view) .grid.in-series { grid-template-columns: repeat(4, minmax(0, 1fr)); }
