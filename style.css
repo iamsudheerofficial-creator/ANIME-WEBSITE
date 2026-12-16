@@ -1199,3 +1199,44 @@ html:not(.no-wave) .bg { inset: -24px; filter: url(#bgWave); }
 }
 /* phones: 4 character boxes per row */
 html.is-phone:not(.home-view) .grid.in-series { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+
+/* ============================================================
+   3D LOOK: thick slabs, glossy light, depth parallax, pressable buttons
+   ============================================================ */
+/* background is a little oversized so it can move at its own depth without showing edges */
+html .bg, html.no-wave .bg { inset: -30px; will-change: transform; }
+html:not(.no-wave) .bg { inset: -30px; }
+
+/* cards are solid slabs with thickness */
+html:not(.home-view) .card, html:not(.home-view) .collection-card, html:not(.home-view) .poster-frame {
+  box-shadow: 0 2px 0 rgba(6, 8, 12, 0.6), 0 4px 0 rgba(6, 8, 12, 0.5), 0 6px 0 rgba(6, 8, 12, 0.4), 0 8px 0 rgba(6, 8, 12, 0.3), 0 24px 34px rgba(0, 0, 0, 0.5);
+}
+html:not(.home-view) .card:hover, html:not(.home-view) .collection-card:hover {
+  box-shadow: 0 2px 0 rgba(6, 8, 12, 0.6), 0 4px 0 rgba(6, 8, 12, 0.5), 0 6px 0 rgba(6, 8, 12, 0.4), 0 8px 0 rgba(6, 8, 12, 0.3), 0 10px 0 rgba(6, 8, 12, 0.2), 0 34px 50px rgba(0, 0, 0, 0.55), 0 0 34px rgba(255, 224, 160, 0.3);
+}
+html:not(.home-view) .poster-item:hover .poster-frame {
+  box-shadow: 0 2px 0 rgba(6, 8, 12, 0.6), 0 4px 0 rgba(6, 8, 12, 0.5), 0 6px 0 rgba(6, 8, 12, 0.4), 0 8px 0 rgba(6, 8, 12, 0.3), 0 10px 0 rgba(6, 8, 12, 0.2), 0 34px 50px rgba(0, 0, 0, 0.55);
+}
+/* a light that follows the cursor across the slab */
+html:not(.home-view) .card::after, html:not(.home-view) .collection-card::after, html:not(.home-view) .poster-frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.3), transparent 62%); mix-blend-mode: soft-light;
+}
+html:not(.home-view) .card:hover::after, html:not(.home-view) .collection-card:hover::after, html:not(.home-view) .poster-item:hover .poster-frame::after { opacity: 1; }
+/* the picture inside shifts against the tilt, so it looks like it sits deeper than the frame */
+html:not(.home-view) .card .thumb img, html:not(.home-view) .collection-card .col-thumb img, html:not(.home-view) .poster-frame img { translate: var(--tx, 0px) var(--ty, 0px); transition: transform 0.5s var(--ios-spring), translate 0.18s ease-out; }
+
+/* the four link boxes get thickness and tilt */
+.type-card { box-shadow: 0 3px 0 rgba(8, 10, 14, 0.55), 0 6px 0 rgba(8, 10, 14, 0.38), 0 24px 38px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.type-card:hover { transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+/* buttons: raised, and they press down when clicked */
+.lk-btn { box-shadow: 0 3px 0 rgba(6, 8, 12, 0.55), 0 8px 14px rgba(0, 0, 0, 0.35); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.lk-btn.open { box-shadow: 0 3px 0 #a87a00, 0 9px 18px rgba(255, 196, 46, 0.3); }
+.lk-btn:hover { transform: translateY(-1px); }
+.lk-btn:active, .lk-btn.open:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(0, 0, 0, 0), 0 2px 5px rgba(0, 0, 0, 0.35); }
+
+/* big headline: letters with depth */
+.home-title { filter: drop-shadow(0 2px 0 rgba(8, 10, 14, 0.6)) drop-shadow(0 4px 0 rgba(8, 10, 14, 0.45)) drop-shadow(0 6px 0 rgba(8, 10, 14, 0.3)) drop-shadow(0 18px 22px rgba(0, 0, 0, 0.5)); }
+.hero-text { will-change: transform; }
