@@ -1,5 +1,5 @@
 // Background wave (like water / a flag in the wind). 0 = off. Bigger number = bigger waves (try 10 to 40).
-var WAVE_STRENGTH = 2;
+var WAVE_STRENGTH = 14;
 
 // Only these anime are shown. Add a name here later to bring another one back.
 var SHOW_ANIME = ["Naruto", "One Piece"];
@@ -556,10 +556,6 @@ var SHOW_CHARACTERS = {
       if (!t) return;
       var r = t.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       t.style.setProperty("--mx", x + "px"); t.style.setProperty("--my", y + "px");
-      if (t !== hero) {
-        t.style.setProperty("--ry", ((x / r.width - 0.5) * 6).toFixed(2) + "deg");
-        t.style.setProperty("--rx", ((y / r.height - 0.5) * -6).toFixed(2) + "deg");
-      }
       if (t === hero) {
         hero.style.setProperty("--ry", ((x / r.width - 0.5) * 12).toFixed(2) + "deg");
         hero.style.setProperty("--rx", ((y / r.height - 0.5) * -12).toFixed(2) + "deg");
@@ -1257,13 +1253,8 @@ var SHOW_CHARACTERS = {
       var t = e.target.closest && e.target.closest(".card, .poster-item, .collection-card");
       if (t) {
         var r = t.getBoundingClientRect();
-        var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-        t.style.setProperty("--ry", (nx * 12).toFixed(2) + "deg");
-        t.style.setProperty("--rx", (ny * -12).toFixed(2) + "deg");
-        t.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
-        t.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
-        t.style.setProperty("--tx", (-nx * 12).toFixed(1) + "px");
-        t.style.setProperty("--ty", (-ny * 12).toFixed(1) + "px");
+        t.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 12).toFixed(2) + "deg");
+        t.style.setProperty("--rx", (((e.clientY - r.top) / r.height - 0.5) * -12).toFixed(2) + "deg");
       }
     });
     document.addEventListener("pointerleave", function () { line.style.opacity = "0"; shown = false; });
@@ -1344,7 +1335,7 @@ var SHOW_CHARACTERS = {
     if (key === bgUrl) return;
     bgUrl = key;
     var token = ++bgToken;
-    function hideAll() { bgLayers.forEach(function (l) { l.classList.remove("on"); }); bgActive = -1; }
+    function hideAll() { bgLayers.forEach(function (l) { l.classList.remove("on"); }); bgActive = -1; applyScene("images/bg.jpg"); }
     if (!urls.length) { hideAll(); return; }
     (function tryAt(i) {
       if (i >= urls.length) { if (token === bgToken) hideAll(); return; }
@@ -1358,6 +1349,7 @@ var SHOW_CHARACTERS = {
         bgLayers[next].style.setProperty("--mpos", (isChar ? mpos : 100) + "%");
         bgLayers[next].style.setProperty("--mzoom", isChar ? mzoom : 1);
         bgLayers[next].classList.add("on");
+        applyScene(urls[i]);
         if (bgActive > -1) bgLayers[bgActive].classList.remove("on");
         bgActive = next;
       };
@@ -1506,30 +1498,46 @@ var SHOW_CHARACTERS = {
     }, 2500);
   })();
 
-  // ---------- 3D depth: background, snow and headline move at different depths with the mouse / phone tilt ----------
-  (function depthInit() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var bg = document.querySelector(".bg"), snowEl = $("snow"), heroText = document.querySelector(".hero-text");
-    var tx = 0, ty = 0, cx = 0, cy = 0, base = null, active = false;
-    function aim(nx, ny) { tx = Math.max(-1, Math.min(1, nx)); ty = Math.max(-1, Math.min(1, ny)); active = true; }
-    window.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      aim(e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1);
-    });
-    window.addEventListener("deviceorientation", function (e) {
-      if (e.gamma == null || e.beta == null) return;
-      if (!base) base = { g: e.gamma, b: e.beta };
-      aim((e.gamma - base.g) / 22, (e.beta - base.b) / 22);
-    });
-    (function loop() {
-      requestAnimationFrame(loop);
-      if (!active) return;
-      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-      if (bg) bg.style.transform = "translate3d(" + (-cx * 16).toFixed(2) + "px," + (-cy * 11).toFixed(2) + "px,0)";
-      if (snowEl) snowEl.style.transform = "translate3d(" + (cx * 8).toFixed(2) + "px," + (cy * 6).toFixed(2) + "px,0)";
-      if (heroText) heroText.style.transform = "perspective(900px) rotateY(" + (cx * 6).toFixed(2) + "deg) rotateX(" + (cy * -4).toFixed(2) + "deg)";
-    })();
-  })();
+  // ---------- Scene colours: the glass, haze and shadows pick their colours from the current background picture ----------
+  var sceneCache = {};
+  function applyScene(url) {
+    function put(o) {
+      var st = document.documentElement.style;
+      st.setProperty("--tr", o.t[0]); st.setProperty("--tg", o.t[1]); st.setProperty("--tb", o.t[2]);
+      st.setProperty("--lr", o.l[0]); st.setProperty("--lg", o.l[1]); st.setProperty("--lb", o.l[2]);
+      st.setProperty("--sr", o.s[0]); st.setProperty("--sg", o.s[1]); st.setProperty("--sb", o.s[2]);
+    }
+    if (sceneCache[url]) { put(sceneCache[url]); return; }
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var W = 32, H = 18, cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        var cx = cv.getContext("2d"); cx.drawImage(im, 0, 0, W, H);
+        var d = cx.getImageData(0, 0, W, H).data, px = [], i;
+        for (i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2], 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]]);
+        px.sort(function (p, q) { return p[3] - q[3]; });
+        var n = px.length;
+        function avg(from, to) {
+          var r = 0, g = 0, b = 0, k;
+          for (k = from; k < to; k++) { r += px[k][0]; g += px[k][1]; b += px[k][2]; }
+          var m = to - from; return [r / m, g / m, b / m];
+        }
+        function boost(c, f) {
+          var m = (c[0] + c[1] + c[2]) / 3;
+          return c.map(function (v) { return Math.max(0, Math.min(255, Math.round(m + (v - m) * f))); });
+        }
+        var out = {
+          t: boost(avg(Math.floor(n * 0.2), Math.floor(n * 0.9)), 1.35),
+          l: boost(avg(Math.floor(n * 0.85), n), 1.2),
+          s: boost(avg(0, Math.floor(n * 0.25)), 1.1).map(function (v) { return Math.round(v * 0.7); })
+        };
+        sceneCache[url] = out; put(out);
+      } catch (e) { /* colours stay on their defaults */ }
+    };
+    im.src = url;
+  }
+  applyScene("images/bg.jpg");
 
   applyHash();
   render();

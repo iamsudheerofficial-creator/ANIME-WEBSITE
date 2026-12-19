@@ -1200,43 +1200,60 @@ html:not(.no-wave) .bg { inset: -24px; filter: url(#bgWave); }
 /* phones: 4 character boxes per row */
 html.is-phone:not(.home-view) .grid.in-series { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-
 /* ============================================================
-   3D LOOK: thick slabs, glossy light, depth parallax, pressable buttons
+   SCENE BLENDING: light tinted glass, haze, light and grain share the colours of the background picture
    ============================================================ */
-/* background is a little oversized so it can move at its own depth without showing edges */
-html .bg, html.no-wave .bg { inset: -30px; will-change: transform; }
-html:not(.no-wave) .bg { inset: -30px; }
+@property --tr { syntax: "<number>"; inherits: true; initial-value: 70; }
+@property --tg { syntax: "<number>"; inherits: true; initial-value: 90; }
+@property --tb { syntax: "<number>"; inherits: true; initial-value: 120; }
+@property --lr { syntax: "<number>"; inherits: true; initial-value: 255; }
+@property --lg { syntax: "<number>"; inherits: true; initial-value: 226; }
+@property --lb { syntax: "<number>"; inherits: true; initial-value: 190; }
+@property --sr { syntax: "<number>"; inherits: true; initial-value: 12; }
+@property --sg { syntax: "<number>"; inherits: true; initial-value: 16; }
+@property --sb { syntax: "<number>"; inherits: true; initial-value: 24; }
+html { transition: --tr 1.4s ease, --tg 1.4s ease, --tb 1.4s ease, --lr 1.4s ease, --lg 1.4s ease, --lb 1.4s ease, --sr 1.4s ease, --sg 1.4s ease, --sb 1.4s ease; }
 
-/* cards are solid slabs with thickness */
-html:not(.home-view) .card, html:not(.home-view) .collection-card, html:not(.home-view) .poster-frame {
-  box-shadow: 0 2px 0 rgba(6, 8, 12, 0.6), 0 4px 0 rgba(6, 8, 12, 0.5), 0 6px 0 rgba(6, 8, 12, 0.4), 0 8px 0 rgba(6, 8, 12, 0.3), 0 24px 34px rgba(0, 0, 0, 0.5);
+/* light glass, tinted with the scene colour */
+html:not(.home-view) .card, html:not(.home-view) .collection-card, html:not(.home-view) .poster-frame, .type-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1) 55%, rgba(255, 255, 255, 0.16)), rgba(var(--tr), var(--tg), var(--tb), 0.22);
 }
-html:not(.home-view) .card:hover, html:not(.home-view) .collection-card:hover {
-  box-shadow: 0 2px 0 rgba(6, 8, 12, 0.6), 0 4px 0 rgba(6, 8, 12, 0.5), 0 6px 0 rgba(6, 8, 12, 0.4), 0 8px 0 rgba(6, 8, 12, 0.3), 0 10px 0 rgba(6, 8, 12, 0.2), 0 34px 50px rgba(0, 0, 0, 0.55), 0 0 34px rgba(255, 224, 160, 0.3);
+html:not(.home-view) .card, html:not(.home-view) .collection-card, html:not(.home-view) .poster-frame { box-shadow: 0 22px 40px -18px rgba(var(--sr), var(--sg), var(--sb), 0.5); }
+html:not(.home-view) .card:hover, html:not(.home-view) .collection-card:hover { box-shadow: 0 28px 48px -16px rgba(var(--sr), var(--sg), var(--sb), 0.55), 0 0 38px rgba(var(--lr), var(--lg), var(--lb), 0.28); }
+/* the four link boxes: drop shadow at 25% of what it was */
+.type-card { box-shadow: 0 24px 38px -18px rgba(var(--sr), var(--sg), var(--sb), 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.type-card:hover { box-shadow: 0 26px 44px -16px rgba(var(--sr), var(--sg), var(--sb), 0.2), 0 0 32px rgba(var(--acc-rgb), 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.link-field { background: rgba(255, 255, 255, 0.16); }
+.soon-box { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.4); }
+.type-name, .type-desc, .card .body, .poster-caption, .collection-card .col-body { text-shadow: 0 1px 10px rgba(var(--sr), var(--sg), var(--sb), 0.7); }
+/* card bottoms fade into the scene colour (not black) */
+html:not(.home-view) .card .body, html:not(.home-view) .collection-card .col-body, html:not(.home-view) .poster-caption {
+  background: linear-gradient(to bottom, rgba(var(--sr), var(--sg), var(--sb), 0) 0%, rgba(var(--sr), var(--sg), var(--sb), 0.05) 12%, rgba(var(--sr), var(--sg), var(--sb), 0.14) 26%, rgba(var(--sr), var(--sg), var(--sb), 0.3) 42%, rgba(var(--sr), var(--sg), var(--sb), 0.5) 60%, rgba(var(--sr), var(--sg), var(--sb), 0.72) 78%, rgba(var(--sr), var(--sg), var(--sb), 0.86) 100%);
 }
-html:not(.home-view) .poster-item:hover .poster-frame {
-  box-shadow: 0 2px 0 rgba(6, 8, 12, 0.6), 0 4px 0 rgba(6, 8, 12, 0.5), 0 6px 0 rgba(6, 8, 12, 0.4), 0 8px 0 rgba(6, 8, 12, 0.3), 0 10px 0 rgba(6, 8, 12, 0.2), 0 34px 50px rgba(0, 0, 0, 0.55);
+/* pictures get the scene's light and colour laid over them so they look lit by the same sun */
+html:not(.home-view) .card .thumb::after, html:not(.home-view) .collection-card .col-thumb::after, html:not(.home-view) .poster-frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(135deg, rgba(var(--lr), var(--lg), var(--lb), 0.28), transparent 52%, rgba(var(--tr), var(--tg), var(--tb), 0.26));
 }
-/* a light that follows the cursor across the slab */
-html:not(.home-view) .card::after, html:not(.home-view) .collection-card::after, html:not(.home-view) .poster-frame::after {
-  content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.3), transparent 62%); mix-blend-mode: soft-light;
+/* small corner marks appear on hover (HUD look) */
+html:not(.home-view) .card::after {
+  content: ""; position: absolute; inset: 9px; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; --hb: rgba(var(--lr), var(--lg), var(--lb), 0.95);
+  background:
+    linear-gradient(var(--hb), var(--hb)) top left / 16px 2px no-repeat, linear-gradient(var(--hb), var(--hb)) top left / 2px 16px no-repeat,
+    linear-gradient(var(--hb), var(--hb)) top right / 16px 2px no-repeat, linear-gradient(var(--hb), var(--hb)) top right / 2px 16px no-repeat,
+    linear-gradient(var(--hb), var(--hb)) bottom left / 16px 2px no-repeat, linear-gradient(var(--hb), var(--hb)) bottom left / 2px 16px no-repeat,
+    linear-gradient(var(--hb), var(--hb)) bottom right / 16px 2px no-repeat, linear-gradient(var(--hb), var(--hb)) bottom right / 2px 16px no-repeat;
 }
-html:not(.home-view) .card:hover::after, html:not(.home-view) .collection-card:hover::after, html:not(.home-view) .poster-item:hover .poster-frame::after { opacity: 1; }
-/* the picture inside shifts against the tilt, so it looks like it sits deeper than the frame */
-html:not(.home-view) .card .thumb img, html:not(.home-view) .collection-card .col-thumb img, html:not(.home-view) .poster-frame img { translate: var(--tx, 0px) var(--ty, 0px); transition: transform 0.5s var(--ios-spring), translate 0.18s ease-out; }
+html:not(.home-view) .card:hover::after { opacity: 1; }
 
-/* the four link boxes get thickness and tilt */
-.type-card { box-shadow: 0 3px 0 rgba(8, 10, 14, 0.55), 0 6px 0 rgba(8, 10, 14, 0.38), 0 24px 38px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
-.type-card:hover { transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-
-/* buttons: raised, and they press down when clicked */
-.lk-btn { box-shadow: 0 3px 0 rgba(6, 8, 12, 0.55), 0 8px 14px rgba(0, 0, 0, 0.35); transition: transform 0.12s ease, box-shadow 0.12s ease; }
-.lk-btn.open { box-shadow: 0 3px 0 #a87a00, 0 9px 18px rgba(255, 196, 46, 0.3); }
-.lk-btn:hover { transform: translateY(-1px); }
-.lk-btn:active, .lk-btn.open:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(0, 0, 0, 0), 0 2px 5px rgba(0, 0, 0, 0.35); }
-
-/* big headline: letters with depth */
-.home-title { filter: drop-shadow(0 2px 0 rgba(8, 10, 14, 0.6)) drop-shadow(0 4px 0 rgba(8, 10, 14, 0.45)) drop-shadow(0 6px 0 rgba(8, 10, 14, 0.3)) drop-shadow(0 18px 22px rgba(0, 0, 0, 0.5)); }
-.hero-text { will-change: transform; }
+/* haze, light and grain over the whole scene */
+.atmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.atmos-light { position: absolute; inset: 0; mix-blend-mode: screen; background: radial-gradient(70% 60% at 90% -8%, rgba(var(--lr), var(--lg), var(--lb), 0.34), transparent 70%), radial-gradient(60% 50% at 0% 105%, rgba(var(--tr), var(--tg), var(--tb), 0.3), transparent 70%); }
+.atmos-fog { position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--sr), var(--sg), var(--sb), 0.5), transparent 38%), linear-gradient(to bottom, rgba(var(--sr), var(--sg), var(--sb), 0.35), transparent 22%); }
+.atmos-rays { position: absolute; inset: -20%; opacity: 0.55; mix-blend-mode: screen; background: repeating-linear-gradient(108deg, rgba(var(--lr), var(--lg), var(--lb), 0.1) 0 22px, transparent 22px 92px); -webkit-mask-image: radial-gradient(80% 70% at 85% 0%, #000, transparent 70%); mask-image: radial-gradient(80% 70% at 85% 0%, #000, transparent 70%); animation: raysDrift 30s ease-in-out infinite alternate; }
+@keyframes raysDrift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+.grain { position: fixed; inset: -50%; z-index: 95; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay; animation: grainShift 0.9s steps(6) infinite;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+@keyframes grainShift { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
+html.no-wave .grain, html.no-wave .atmos-rays { display: none; }
+@media (prefers-reduced-motion: reduce) { .grain, .atmos-rays { animation: none; } }
