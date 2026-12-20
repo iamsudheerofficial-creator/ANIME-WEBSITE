@@ -1177,8 +1177,6 @@ html:not(.home-view) .grid.in-series { grid-template-columns: repeat(7, minmax(0
 html.is-phone .bg-image:not(.bg-page) { background-position-x: 10%; }   /* Home, Anime list, Movie, Others: show the character on the left */
 html.is-phone .bg-page[data-pos="char"] { background-position: var(--mpos, 100%) center; scale: var(--mzoom, 1); transform-origin: var(--mpos, 100%) 50%; }   /* character pages: show the right side */
 
-/* Background wave: the whole background gently ripples like water / a flag */
-html:not(.no-wave) .bg { inset: -24px; filter: url(#bgWave); }
 
 /* ============================================================
    NARROW SCREENS / PHONES (page is laid out 667px wide on phones = everything 1.5x bigger)
@@ -1255,5 +1253,41 @@ html:not(.home-view) .card:hover::after { opacity: 1; }
 .grain { position: fixed; inset: -50%; z-index: 95; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay; animation: grainShift 0.9s steps(6) infinite;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 @keyframes grainShift { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
-html.no-wave .grain, html.no-wave .atmos-rays { display: none; }
+html.no-fx .grain, html.no-fx .atmos-rays { display: none; }
 @media (prefers-reduced-motion: reduce) { .grain, .atmos-rays { animation: none; } }
+
+/* ============================================================
+   CHARACTER BOXES: square corners, the box stays still and only the picture zooms (slow and smooth)
+   ============================================================ */
+html:not(.home-view) .card, html:not(.home-view) .collection-card, html:not(.home-view) .poster-frame,
+html:not(.home-view) .card .thumb, html:not(.home-view) .collection-card .col-thumb,
+html:not(.home-view) .card .body, html:not(.home-view) .collection-card .col-body, html:not(.home-view) .poster-caption { border-radius: 0; }
+html:not(.home-view) .card:hover, html:not(.home-view) .poster-item:hover, html:not(.home-view) .collection-card:hover,
+html:not(.home-view) .poster-item:hover .poster-frame { transform: none !important; }
+html:not(.home-view) .card .thumb img, html:not(.home-view) .collection-card .col-thumb img, html:not(.home-view) .poster-frame img {
+  transform: scale(1); transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1); will-change: transform;
+}
+html:not(.home-view) .card:hover .thumb img, html:not(.home-view) .collection-card:hover .col-thumb img, html:not(.home-view) .poster-item:hover .poster-frame img { transform: scale(1.14); }
+
+/* ============================================================
+   THE FOUR LINK BOXES: frosted glass, Apple style (no coloured glow)
+   ============================================================ */
+.stage-body { will-change: auto; }
+html:not(.home-view) .stage-body .type-card { -webkit-backdrop-filter: blur(24px) saturate(1.8) !important; backdrop-filter: blur(24px) saturate(1.8) !important; }
+.type-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.1)), rgba(var(--tr), var(--tg), var(--tb), 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.28), inset 1px 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+.type-card:hover { border-color: rgba(255, 255, 255, 0.4); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.3), inset 1px 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.14); }
+.type-card::before { opacity: 1; background: radial-gradient(120% 160% at 0% 0%, rgba(255, 255, 255, 0.2), transparent 55%); }
+.type-card::after { display: none; }
+.type-ic {
+  color: rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.3);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06)), rgba(var(--acc-rgb), 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 5px 10px -5px rgba(0, 0, 0, 0.35);
+}
+.link-field { background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.28); }
+.link-field:hover { border-color: rgba(255, 255, 255, 0.5); box-shadow: none; }
+.link-field svg { color: rgba(255, 255, 255, 0.9); }
+.soon-box { border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1); }
