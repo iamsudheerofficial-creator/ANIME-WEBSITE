@@ -37,7 +37,7 @@ const ANIME_META = [
 const CLIPS = [
   // ---- ANIME -> FLOW FRAMES -> NARUTO (All Naruto Characters) ----
   { title: "Hiruzen Sarutobi", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Lord 3rd", "Third Hokage", "flow frame"], thumbnail: "images/hiruzen-sarutobi-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE", popular: true, recent: true, mobilePos: 100, mobileZoom: 1 },
-  { title: "Hinata Hyuga", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Byakugan", "Hyuga", "flow frame"], thumbnail: "images/hinata-hyuga-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE", recent: true, mobilePos: 0, mobileZoom: 1 },
+  { title: "Hinata Hyuga", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Byakugan", "Hyuga", "flow frame"], thumbnail: "images/hinata-hyuga-thumbnail.jpg", link: "PASTE-YOUR-LINK-HERE", recent: true, mobilePos: 50, mobileZoom: 1 },
   { title: "Konohamaru Sarutobi", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Konohamaru", "Honorable Grandson", "flow frame"], link: "PASTE-YOUR-LINK-HERE", mobilePos: 100, mobileZoom: 1 },
   { title: "Ebisu", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Ebisu", "Special Jonin", "flow frame"], link: "PASTE-YOUR-LINK-HERE", mobilePos: 81, mobileZoom: .8 },
   { title: "Sakura Haruno", section: "Anime", sub: "Flow Frames", series: "Naruto", quality: "4K", tags: ["Sakura", "Haruno", "Team 7", "flow frame"], link: "PASTE-YOUR-LINK-HERE", mobilePos: 100, mobileZoom: 1 },
